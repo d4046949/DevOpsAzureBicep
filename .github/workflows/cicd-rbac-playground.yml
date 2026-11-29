@@ -1,4 +1,4 @@
-name: Playground Build & release
+name: Playground RBAC
 
 on:
   push:
@@ -39,6 +39,7 @@ jobs:
     name: What-if for infra
     runs-on: ubuntu-latest
     needs: lint
+    enviroment:
     
     steps:
        - name: Checkout repository
@@ -47,13 +48,13 @@ jobs:
        - name: Login to Azure
          uses: azure/login@v3
          with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ env.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
                  
        - name:  Bicep deployment What-If
          uses: azure/cli@v2
          with:
           inlineScript: |
-              az account set --subscription "${{ secrets.AZURE_SUBSCRIPTION_ID }}"
-              az deployment group what-if --resource-group "${{ secrets.AZURE_PLAYPIT_RESOURCE_GROUP }}" --name "github-actions-whatif" --template-file ./infra/playground/main.bicep 
+              az account set --subscription "${{ env.AZURE_SUBSCRIPTION_ID }}"
+              az deployment group what-if --resource-group "${{ env.AZURE_PLAYPIT_RESOURCE_GROUP }}" --name "github-actions-whatif" --template-file ./infra/playground/main.bicep 
