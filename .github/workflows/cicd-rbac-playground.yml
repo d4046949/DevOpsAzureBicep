@@ -1,0 +1,36 @@
+name: Playground Build & release
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - 'infra/playground/**'
+
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'infra/playground/**'
+
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+  actions: write
+
+  jobs:
+  lint:
+    name: Lint Bicep
+    runs-on: ubuntu-latest
+    steps:
+       - name: Checkout repository
+         uses: actions/checkout@v4 
+
+       - name: Compile and lint Bicep
+         uses: azure/cli@v2
+         with:
+           inlineScript: |
+            az bicep install
+            az bicep version
+            az bicep build \
+              --file ./infra/playground/main.bicep
