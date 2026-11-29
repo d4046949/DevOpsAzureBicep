@@ -1,4 +1,3 @@
-
 @description('Azure region for deployment')
 param location string = resourceGroup().location
 
