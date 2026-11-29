@@ -39,8 +39,10 @@ jobs:
     name: What-if for infra
     runs-on: ubuntu-latest
     needs: lint
-    enviroment:
-    
+   
+    environment:
+      name: permissions-checking
+
     steps:
        - name: Checkout repository
          uses: actions/checkout@v4
