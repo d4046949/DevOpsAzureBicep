@@ -60,3 +60,10 @@ jobs:
           inlineScript: |
               az account set --subscription "${{ vars.AZURE_SUBSCRIPTION_ID }}"
               az deployment group what-if --resource-group "${{ vars.AZURE_PLAYPIT_RESOURCE_GROUP }}" --name "github-actions-whatif" --template-file ./infra/playground/main.bicep 
+
+       - name:  Bicep deployment 
+         uses: azure/cli@v2
+         with:
+          inlineScript: |
+              az account set --subscription "${{ vars.AZURE_SUBSCRIPTION_ID }}"
+              az deployment group create --resource-group "${{ vars.AZURE_PLAYPIT_RESOURCE_GROUP }}" --name "github-actions-whatif" --template-file ./infra/playground/main.bicep 
